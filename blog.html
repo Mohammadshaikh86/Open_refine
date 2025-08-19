@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - OpenRefine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js"></script>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="left-menu">
+            <a href="index.html" class="logo-section">
+                <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#006699" d="M50,10 L80,50 L50,90 L20,50 Z" />
+                </svg>
+                <span class="logo-text">OpenRefine</span>
+            </a>
+            <div class="main-menu">
+                <a href="download.html" class="nav-link">Download</a>
+                <a href="documentation.html" class="nav-link">Documentation</a>
+                <a href="community.html" class="nav-link">Community</a>
+                <a href="blog.html" class="nav-link active">Blog</a>
+            </div>
+        </div>
+        <div class="nav-items">
+            <a href="donate.html" class="nav-link">Donate</a>
+            <a href="forum.html" class="nav-link">Forum</a>
+            <a href="github.html" class="nav-link github-link">
+                GitHub
+                <i class="fas fa-external-link-alt" style="font-size: 0.8em;"></i>
+            </a>
+            <a href="profile.html" class="nav-link profile-btn">
+                <i class="fas fa-user-circle"></i>
+                <span class="profile-text">Profile</span>
+            </a>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-sun"></i>
+            </button>
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input" placeholder="Search">
+                    <span class="keyboard-shortcut">⌘K</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="blog-page">
+        <div class="container">
+            <div class="header-section">
+                <h1>OpenRefine Blog</h1>
+                <div class="intro-text">Stay updated with the latest news, announcements, and insights from the OpenRefine community. Discover new features, community highlights, and technical updates that shape the future of data transformation.</div>
+            </div>
+
+            <div class="blog-layout">
+                <div class="blog-main">
+                    <div class="featured-post">
+                        <div class="post-card featured">
+                            <div class="post-header">
+                                <h1>
+                                    <a href="#">Announcing Rory Sawyer for the OpenRefine Developer & Contributor Engagement Position</a>
+                                </h1>
+                                <div class="post-meta">
+                                    <span class="post-date">March 4, 2025</span>
+                                    <span class="read-time">2 min read</span>
+                                </div>
+                                <div class="post-author">Martin Magdinier</div>
+                            </div>
+                            <div class="post-content">
+                                <p class="post-excerpt">
+                                    We are excited to announce that Rory Sawyer has joined the OpenRefine team as our new Developer and Contributor Engagement Specialist. After our job posting in <a href="#">November 2024</a> and a thorough interview process, Rory emerged as the best candidate for this position.
+                                </p>
+                                <p>
+                                    Rory brings extensive experience in open source community building, developer relations, and technical communication. Their passion for data tools and commitment to fostering inclusive communities aligns perfectly with OpenRefine's mission to make data transformation accessible to everyone.
+                                </p>
+                                <p>
+                                    In this role, Rory will focus on strengthening our developer ecosystem, improving contributor onboarding experiences, and expanding our community engagement initiatives. We're thrilled to have Rory join our team and look forward to the positive impact they'll have on our growing community.
+                                </p>
+                                <a href="#" class="read-more">Read full announcement</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-posts">
+                        <h2>Recent posts</h2>
+                        <div class="posts-grid">
+                            <div class="post-card">
+                                <h3>
+                                    <a href="#">AI Extension for OpenRefine</a>
+                                </h3>
+                                <div class="post-meta">
+                                    <span class="post-date">February 21, 2025</span>
+                                    <span class="read-time">3 min read</span>
+                                </div>
+                                <div class="post-author">Sunil Natraj</div>
+                                <p class="post-excerpt">
+                                    The OpenRefine AI Extension bridges the power of modern language models with OpenRefine's robust data transformation capabilities. This extension enables users to leverage any LLM provider that supports a chat completion API endpoint.
+                                </p>
+                                <a href="#" class="read-more">Read more</a>
+                            </div>
+
+                            <div class="post-card">
+                                <h3>
+                                    <a href="#">Call for Applications: OpenRefine Advisory Committee Members</a>
+                                </h3>
+                                <div class="post-meta">
+                                    <span class="post-date">February 15, 2025</span>
+                                    <span class="read-time">4 min read</span>
+                                </div>
+                                <div class="post-author">OpenRefine Team</div>
+                                <p class="post-excerpt">
+                                    We're seeking passionate individuals to join our Advisory Committee and help shape the future of OpenRefine. This is an opportunity to contribute to strategic decision-making and project governance.
+                                </p>
+                                <a href="#" class="read-more">Read more</a>
+                            </div>
+
+                            <div class="post-card">
+                                <h3>
+                                    <a href="#">OpenRefine 3.9.0 released</a>
+                                </h3>
+                                <div class="post-meta">
+                                    <span class="post-date">January 28, 2025</span>
+                                    <span class="read-time">5 min read</span>
+                                </div>
+                                <div class="post-author">Development Team</div>
+                                <p class="post-excerpt">
+                                    We're excited to announce the release of OpenRefine 3.9.0, packed with new features, performance improvements, and bug fixes that enhance your data transformation workflow.
+                                </p>
+                                <a href="#" class="read-more">Read more</a>
+                            </div>
+
+                            <div class="post-card">
+                                <h3>
+                                    <a href="#">Files Extension for OpenRefine</a>
+                                </h3>
+                                <div class="post-meta">
+                                    <span class="post-date">January 15, 2025</span>
+                                    <span class="read-time">3 min read</span>
+                                </div>
+                                <div class="post-author">Extension Team</div>
+                                <p class="post-excerpt">
+                                    Introducing a powerful new extension that enhances file handling capabilities in OpenRefine, making it easier to work with various file formats and manage your data workflows.
+                                </p>
+                                <a href="#" class="read-more">Read more</a>
+                            </div>
+
+                            <div class="post-card">
+                                <h3>
+                                    <a href="#">Looking Forward: 2025 Priorities</a>
+                                </h3>
+                                <div class="post-meta">
+                                    <span class="post-date">January 8, 2025</span>
+                                    <span class="read-time">6 min read</span>
+                                </div>
+                                <div class="post-author">Martin Magdinier</div>
+                                <p class="post-excerpt">
+                                    As we enter 2025, we're outlining our key priorities and roadmap for the year ahead. From technical improvements to community initiatives, here's what we have planned.
+                                </p>
+                                <a href="#" class="read-more">Read more</a>
+                            </div>
+
+                            <div class="post-card">
+                                <h3>
+                                    <a href="#">OpenRefine 2024 User Survey Results</a>
+                                </h3>
+                                <div class="post-meta">
+                                    <span class="post-date">December 20, 2024</span>
+                                    <span class="read-time">8 min read</span>
+                                </div>
+                                <div class="post-author">Community Team</div>
+                                <p class="post-excerpt">
+                                    We're sharing the insights from our 2024 user survey, revealing how our community uses OpenRefine and what improvements they'd like to see in the future.
+                                </p>
+                                <a href="#" class="read-more">Read more</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="blog-sidebar">
+                    <div class="year-section">
+                        <h3>2025</h3>
+                        <ul>
+                            <li><a href="#">Announcing Rory Sawyer for the OpenRefine Developer & Contributor Engagement Position</a></li>
+                            <li><a href="#">AI Extension for OpenRefine</a></li>
+                            <li><a href="#">[Open] Call for Applications: OpenRefine Advisory Committee Members</a></li>
+                            <li><a href="#">OpenRefine 3.9.0 released</a></li>
+                            <li><a href="#">Files Extension for OpenRefine</a></li>
+                            <li><a href="#">Looking Forward: 2025 Priorities</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="year-section">
+                        <h3>2024</h3>
+                        <ul>
+                            <li><a href="#">OpenRefine 2024 User Survey Results</a></li>
+                            <li><a href="#">In Gratitude: 2024 in Review</a></li>
+                            <li><a href="#">[Closed] Now Hiring: OpenRefine Developer & Contributor Engagement</a></li>
+                            <li><a href="#">OpenRefine 3.8.4: security update</a></li>
+                            <li><a href="#">Important security fixes in upcoming 3.8.3 version</a></li>
+                            <li><a href="#">Takeaways from OpenRefine's First Hybrid Barcamp</a></li>
+                            <li><a href="#">Register to participate to our first BarCamp</a></li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Get OpenRefine</h3>
+                <ul>
+                    <li><a href="download.html">Download</a></li>
+                    <li><a href="https://openrefine.org/whats_new">What's new</a></li>
+                    <li><a href="https://openrefine.org/extensions">Extensions</a></li>
+                    <li><a href="https://openrefine.org/distributions">Other distributions</a></li>
+                    <li><a href="https://openrefine.org/ecosystem">Ecosystem</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Documentation</h3>
+                <ul>
+                    <li><a href="https://openrefine.org/docs/manual/installing">Installation Guide</a></li>
+                    <li><a href="https://openrefine.org/docs/manual/running">User Manual</a></li>
+                    <li><a href="https://openrefine.org/external_resources" class="highlight">Training and Courses</a></li>
+                    <li><a href="https://openrefine.org/docs/technical-reference/development-roadmap">Roadmap</a></li>
+                    <li><a href="https://openrefine.org/docs/technical-reference/contributing">Contributing</a></li>
+                    <li><a href="https://openrefine.org/privacy">Privacy notice</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>About OpenRefine</h3>
+                <ul>
+                    <li><a href="https://openrefine.org/mission_vision">Mission and Vision</a></li>
+                    <li><a href="https://openrefine.org/openrefine_history">Project history</a></li>
+                    <li><a href="https://openrefine.org/community">Project Roles and Governance</a></li>
+                    <li><a href="https://openrefine.org/usage">Who uses OpenRefine</a></li>
+                    <li><a href="https://openrefine.org/funding">Grants & funding</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Social</h3>
+                <ul>
+                    <li><a href="https://github.com/OpenRefine" class="external-link">GitHub</a></li>
+                    <li><a href="https://forum.openrefine.org/" class="external-link">Forum</a></li>
+                    <li><a href="https://gitter.im/OpenRefine/OpenRefine" class="external-link">Gitter chat</a></li>
+                    <li><a href="https://twitter.com/openrefine" class="external-link">Twitter</a></li>
+                    <li><a href="https://fosstodon.org/@OpenRefine" class="external-link">Mastodon</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-center">
+            <div class="footer-diamond">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#006699" d="M50,10 L80,50 L50,90 L20,50 Z" />
+                </svg>
+            </div>
+            <div class="footer-license">
+                <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by.svg" alt="Creative Commons License" width="88" height="31">
+                <p>OpenRefine's website and documentation is licensed under a <a href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

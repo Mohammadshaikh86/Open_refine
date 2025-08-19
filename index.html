@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OpenRefine - A powerful, free, open-source tool for working with messy data: cleaning it, transforming it from one format into another">
+    <meta name="keywords" content="data cleaning, data transformation, open source, data wrangling, spreadsheet">
+    <title>OpenRefine - Data Cleaning & Transformation Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js"></script>
+    <script src="search.js"></script>
+    <script src="theme.js"></script>
+</head>
+<body>
+    <nav class="top-nav" role="navigation" aria-label="Main navigation">
+        <div class="left-menu">
+            <a href="index.html" class="logo-section active" aria-label="OpenRefine Homepage">
+                <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path fill="#006699" d="M50,10 L80,50 L50,90 L20,50 Z" />
+                </svg>
+                <span class="logo-text">OpenRefine</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div class="main-menu" role="menubar">
+                <a href="download.html" class="nav-link" role="menuitem">Download</a>
+                <a href="documentation.html" class="nav-link" role="menuitem">Documentation</a>
+                <a href="community.html" class="nav-link" role="menuitem">Community</a>
+                <a href="blog.html" class="nav-link" role="menuitem">Blog</a>
+            </div>
+        </div>
+        <div class="nav-items">
+            <a href="donate.html" class="nav-link" aria-label="Donate to support OpenRefine">Donate</a>
+            <a href="forum.html" class="nav-link" aria-label="Visit community forum">Forum</a>
+            <a href="github.html" class="nav-link github-link" aria-label="View project on GitHub (opens in new tab)">
+                GitHub
+                <i class="fas fa-external-link-alt" style="font-size: 0.8em;" aria-hidden="true"></i>
+            </a>
+            <a href="profile.html" class="nav-link profile-btn" aria-label="User profile">
+                <i class="fas fa-user-circle" aria-hidden="true"></i>
+                <span class="profile-text">Profile</span>
+            </a>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light theme">
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input type="text" class="search-input" placeholder="Search" aria-label="Search OpenRefine documentation and resources">
+                    <span class="keyboard-shortcut" aria-label="Keyboard shortcut Command+K">⌘K</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <div class="header-content">
+            <div class="header-text">
+                <h1>OpenRefine</h1>
+                <p>OpenRefine is a powerful free, open source tool for working with messy data: cleaning it; transforming it from one format into another; and extending it with web services and external data.</p>
+                <p>Our goal is to empower everyone to meaningfully engage with data by providing an accessible open source tool and nurturing a diverse, supportive community.</p>
+                <div class="button-group">
+                    <a href="download.html" class="download-button">Download</a>
+                    <a href="work.html" class="web-button">Open in web</a>
+                </div>
+            </div>
+            <div class="header-image">
+                <svg class="hero-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#006699" d="M50,10 L80,50 L50,90 L20,50 Z" />
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>Main features</h2>
+        <div class="main-features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#006699" d="M50,10 L80,50 L50,90 L20,50 Z" />
+                        <path fill="#0099cc" d="M50,10 L80,50 L50,50 L20,50 Z" />
+                    </svg>
+                </div>
+                <h3>Faceting</h3>
+                <p>Drill through large datasets using facets and apply operations on filtered views of your dataset.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="30" cy="30" r="20" fill="#4e4376"/>
+                        <circle cx="60" cy="40" r="15" fill="#2b5876"/>
+                        <circle cx="45" cy="60" r="18" fill="#4e4376"/>
+                    </svg>
+                </div>
+                <h3>Clustering</h3>
+                <p>Fix inconsistencies by merging similar values thanks to powerful heuristics.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="20" y1="20" x2="80" y2="80" stroke="#4e4376" stroke-width="4"/>
+                        <line x1="20" y1="80" x2="80" y2="20" stroke="#2b5876" stroke-width="4"/>
+                        <circle cx="20" cy="20" r="5" fill="#4e4376"/>
+                        <circle cx="80" cy="80" r="5" fill="#4e4376"/>
+                        <circle cx="20" cy="80" r="5" fill="#2b5876"/>
+                        <circle cx="80" cy="20" r="5" fill="#2b5876"/>
+                    </svg>
+                </div>
+                <h3>Reconciliation</h3>
+                <p>Match your dataset to external databases via reconciliation services.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="30" cy="50" r="5" fill="#4e4376"/>
+                        <circle cx="70" cy="50" r="5" fill="#4e4376"/>
+                        <path d="M30,50 C50,30 50,70 70,50" stroke="#2b5876" stroke-width="3" fill="none"/>
+                        <path d="M70,50 C50,30 50,70 30,50" stroke="#2b5876" stroke-width="3" fill="none"/>
+                    </svg>
+                </div>
+                <h3>Infinite undo/redo</h3>
+                <p>Rewind to any previous state of your dataset and replay your operation history on a new version of it.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="30" fill="#4e4376"/>
+                        <path d="M35,50 L65,50" stroke="#2b5876" stroke-width="6"/>
+                    </svg>
+                </div>
+                <h3>Privacy</h3>
+                <p>Your data is cleaned on your machine, not in some dubious data laundering cloud.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="30" fill="#4e4376"/>
+                        <circle cx="50" cy="50" r="20" fill="#2b5876"/>
+                        <path d="M50,20 L50,80 M20,50 L80,50" stroke="#fff" stroke-width="4"/>
+                    </svg>
+                </div>
+                <h3>Wikibase</h3>
+                <p>Contribute to Wikidata, the free knowledge base anyone can edit, and other Wikibase instances.</p>
+            </div>
+        </div>
+
+        <div class="documentation-link">
+            <p>And much more to discover in <a href="documentation.html">our documentation</a>.</p>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Get OpenRefine</h3>
+                <ul>
+                    <li><a href="download.html">Download</a></li>
+                    <li><a href="https://openrefine.org/whats_new">What's new</a></li>
+                    <li><a href="https://openrefine.org/extensions">Extensions</a></li>
+                    <li><a href="https://openrefine.org/distributions">Other distributions</a></li>
+                    <li><a href="https://openrefine.org/ecosystem">Ecosystem</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Documentation</h3>
+                <ul>
+                    <li><a href="https://openrefine.org/docs/manual/installing">Installation Guide</a></li>
+                    <li><a href="https://openrefine.org/docs/manual/running">User Manual</a></li>
+                    <li><a href="https://openrefine.org/external_resources" class="highlight">Training and Courses</a></li>
+                    <li><a href="https://openrefine.org/docs/technical-reference/development-roadmap">Roadmap</a></li>
+                    <li><a href="https://openrefine.org/docs/technical-reference/contributing">Contributing</a></li>
+                    <li><a href="https://openrefine.org/privacy">Privacy notice</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>About OpenRefine</h3>
+                <ul>
+                    <li><a href="https://openrefine.org/mission_vision">Mission and Vision</a></li>
+                    <li><a href="https://openrefine.org/openrefine_history">Project history</a></li>
+                    <li><a href="https://openrefine.org/community">Project Roles and Governance</a></li>
+                    <li><a href="https://openrefine.org/usage">Who uses OpenRefine</a></li>
+                    <li><a href="https://openrefine.org/funding">Grants & funding</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Social</h3>
+                <ul>
+                    <li><a href="https://github.com/OpenRefine" class="external-link">GitHub</a></li>
+                    <li><a href="https://forum.openrefine.org/" class="external-link">Forum</a></li>
+                    <li><a href="https://gitter.im/OpenRefine/OpenRefine" class="external-link">Gitter chat</a></li>
+                    <li><a href="https://twitter.com/openrefine" class="external-link">Twitter</a></li>
+                    <li><a href="https://fosstodon.org/@OpenRefine" class="external-link">Mastodon</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-center">
+            <div class="footer-diamond">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#006699" d="M50,10 L80,50 L50,90 L20,50 Z" />
+                </svg>
+            </div>
+            <div class="footer-license">
+                <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by.svg" alt="Creative Commons License" width="88" height="31">
+                <p>OpenRefine's website and documentation is licensed under a <a href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - OpenRefine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js"></script>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="left-menu">
+            <a href="index.html" class="logo-section">
+                <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#006699" d="M50,10 L80,50 L50,90 L20,50 Z" />
+                </svg>
+                <span class="logo-text">OpenRefine</span>
+            </a>
+            <div class="main-menu">
+                <a href="download.html" class="nav-link">Download</a>
+                <a href="documentation.html" class="nav-link active">Documentation</a>
+                <a href="community.html" class="nav-link">Community</a>
+                <a href="blog.html" class="nav-link">Blog</a>
+            </div>
+        </div>
+        <div class="nav-items">
+            <a href="donate.html" class="nav-link">Donate</a>
+            <a href="forum.html" class="nav-link">Forum</a>
+            <a href="github.html" class="nav-link github-link">
+                GitHub
+                <i class="fas fa-external-link-alt" style="font-size: 0.8em;"></i>
+            </a>
+            <a href="profile.html" class="nav-link profile-btn">
+                <i class="fas fa-user-circle"></i>
+                <span class="profile-text">Profile</span>
+            </a>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-sun"></i>
+            </button>
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input" placeholder="Search">
+                    <span class="keyboard-shortcut">⌘K</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="documentation-layout">
+        <aside class="sidebar">
+            <nav class="doc-nav">
+                <h3>User Manual</h3>
+                <ul>
+                    <li><a href="#introduction" class="active">Introduction</a></li>
+                    <li><a href="#installing">Installing</a></li>
+                    <li><a href="#running">Running</a></li>
+                    <li><a href="#starting">Starting a project</a></li>
+                    <li>
+                        <a href="#exploring">Exploring data</a>
+                        <i class="fas fa-chevron-right"></i>
+                    </li>
+                    <li>
+                        <a href="#transforming">Transforming data</a>
+                        <i class="fas fa-chevron-right"></i>
+                    </li>
+                    <li><a href="#reconciling">Reconciling</a></li>
+                    <li>
+                        <a href="#wikibase">Wikibase, Wikidata and Wikimedia Commons</a>
+                        <i class="fas fa-chevron-right"></i>
+                    </li>
+                    <li>
+                        <a href="#expressions">Expressions</a>
+                        <i class="fas fa-chevron-right"></i>
+                    </li>
+                    <li><a href="#exporting">Exporting</a></li>
+                    <li><a href="#troubleshooting">Troubleshooting</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="doc-content">
+            <div class="breadcrumb">
+                <a href="index.html"><i class="fas fa-home"></i></a>
+                <i class="fas fa-chevron-right"></i>
+                <span>User Manual</span>
+                <i class="fas fa-chevron-right"></i>
+                <span>Introduction</span>
+            </div>
+
+            <article class="manual-content">
+                <h1>OpenRefine user manual</h1>
+
+                <p>This manual is designed to comprehensively walk through every aspect of setting up and using OpenRefine, including every interface function and feature.</p>
+
+                <p>This user manual starts with instructions for <a href="#installing" class="link-primary">installing or upgrading OpenRefine on Windows, Mac, and Linux computers</a>. It then walks you through <a href="#running" class="link-primary">the interface and how to run OpenRefine</a> from a program or command line, with or without setting custom preferences and modifications.</p>
+
+                <p>The manual then teaches you how to <a href="#starting" class="link-primary">start a project</a> by importing an existing dataset. We work through how to <a href="#exploring" class="link-primary">view and learn about your data</a> using facets, filters, and sorting.</p>
+
+                <p>Then we launch into <a href="#transforming" class="link-primary">transforming that data permanently</a> through common and custom transformations, clustering, pulling data from the web, <a href="#reconciling" class="link-primary">reconciling</a>, and <a href="#expressions" class="link-primary">writing expressions</a>.</p>
+
+                <p>Finally we discuss what to do with your improved dataset, whether <a href="#exporting" class="link-primary">exporting</a> it to a file or <a href="#wikibase" class="link-primary">uploading statements to Wikidata, Wikimedia Commons, or another Wikibase instance</a>.</p>
+
+                <p>If you're stuck on any aspect and can't find an answer in the manual, try the <a href="#troubleshooting" class="link-primary">Troubleshooting page</a> for links to various places to find help.</p>
+
+                <p>If you are new and want to learn how to use OpenRefine using an example dataset, you may wish to start with a user-contributed tutorial from our <a href="https://github.com/OpenRefine/OpenRefine/wiki/External-Resources" class="link-primary external-link">recommendations list</a>.</p>
+
+                <div class="doc-meta">
+                    <a href="https://github.com/OpenRefine/openrefine.github.com/edit/master/docs/index.md" class="edit-link">
+                        <i class="fas fa-pencil-alt"></i> Edit this page
+                    </a>
+                    <span class="last-updated">
+                        Last updated on Dec 29, 2022 by Antonin Delpeuch
+                    </span>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Get OpenRefine</h3>
+                <ul>
+                    <li><a href="download.html">Download</a></li>
+                    <li><a href="#">What's new</a></li>
+                    <li><a href="#">Extensions</a></li>
+                    <li><a href="#">Other distributions</a></li>
+                    <li><a href="#">Ecosystem</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Documentation</h3>
+                <ul>
+                    <li><a href="#">User manual</a></li>
+                    <li><a href="#">Training and Courses</a></li>
+                    <li><a href="#">Roadmap</a></li>
+                    <li><a href="#">Contributing</a></li>
+                    <li><a href="#">Privacy notice</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>About OpenRefine</h3>
+                <ul>
+                    <li><a href="#">Mission and Vision</a></li>
+                    <li><a href="#">Project history</a></li>
+                    <li><a href="#">Project Roles and Governance</a></li>
+                    <li><a href="#">Who uses OpenRefine</a></li>
+                    <li><a href="#">Grants & funding</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Social</h3>
+                <ul>
+                    <li><a href="https://github.com/OpenRefine" class="external-link">GitHub</a></li>
+                    <li><a href="https://forum.openrefine.org/" class="external-link">Forum</a></li>
+                    <li><a href="https://gitter.im/OpenRefine/OpenRefine" class="external-link">Gitter chat</a></li>
+                    <li><a href="https://twitter.com/openrefine" class="external-link">Twitter</a></li>
+                    <li><a href="https://fosstodon.org/@OpenRefine" class="external-link">Mastodon</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-center">
+            <div class="footer-diamond">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#006699" d="M50,10 L80,50 L50,90 L20,50 Z" />
+                </svg>
+            </div>
+            <div class="footer-license">
+                <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by.svg" alt="Creative Commons License" width="88" height="31">
+                <p>OpenRefine's website and documentation is licensed under a <a href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

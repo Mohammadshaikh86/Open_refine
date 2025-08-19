@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work - OpenRefine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="data-storage.js"></script>
+    <script src="sample-data-loader.js"></script>
+    <script src="auth.js"></script>
+    <script src="work.js"></script>
+</head>
+<body>
+    <div class="openrefine-interface">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <div class="logo-container">
+                    <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 6px;">
+                        <svg class="diamond-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <path fill="#00BFFF" d="M50,10 L80,50 L50,90 L20,50 Z" />
+                        </svg>
+                        <span class="app-title">OpenRefine</span>
+                    </a>
+                </div>
+                <span class="tagline">A power tool for working with messy data.</span>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <div class="main-container">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-item active">Create project</div>
+                    <div class="sidebar-item">Open project</div>
+                    <div class="sidebar-item">Import project</div>
+                    <div class="sidebar-item">Language settings</div>
+                    <div class="sidebar-item">Extensions</div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="content-area">
+                <div class="project-creation">
+                    <h2 class="section-title">Create a project by importing data. What kinds of data files can I import?</h2>
+                    <p class="section-description">
+                        TSV, CSV, *SV, Excel (.xls and .xlsx), JSON, XML, RDF as XML, and Google Data documents are all supported. Support for other formats can be added with OpenRefine extensions.
+                    </p>
+
+                    <div class="data-source-section">
+                        <h3 class="source-title">Get data from</h3>
+                        
+                        <div class="source-options">
+                            <div class="source-option active">
+                                <span class="option-label">This Computer</span>
+                            </div>
+                            <div class="source-option">
+                                <span class="option-label">Web Addresses (URLs)</span>
+                            </div>
+                            <div class="source-option">
+                                <span class="option-label">Clipboard</span>
+                            </div>
+                            <div class="source-option">
+                                <span class="option-label">Database</span>
+                            </div>
+                        </div>
+
+                        <div class="upload-section">
+                            <p class="upload-instruction">Locate one or more files on your computer to upload:</p>
+                            <div class="file-upload-area">
+                                <div class="upload-box">
+                                    <button class="choose-files-btn">Choose Files</button>
+                                    <span class="no-file-text">No file chosen</span>
+                                    <div class="drag-drop-text">Drag files here</div>
+                                </div>
+                            </div>
+                            <button class="next-btn">Next »</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demo Section with Sample Data -->
+                <div class="demo-section" style="margin: 30px 0; padding: 20px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #006699;">
+                    <h3 style="margin: 0 0 15px 0; color: #006699; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-play-circle"></i>
+                        Try OpenRefine with Sample Data
+                    </h3>
+                    <p style="margin: 0 0 15px 0; color: #666;">
+                        Get started quickly with our sample companies dataset. Click below to load and explore data cleaning features.
+                    </p>
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <button class="btn btn-primary" onclick="loadSampleData()" style="background: #006699; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer;">
+                            <i class="fas fa-database" style="margin-right: 8px;"></i>
+                            Load Sample Companies Data
+                        </button>
+                        <button class="btn btn-secondary" onclick="showDataPreview()" style="background: #6c757d; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer;">
+                            <i class="fas fa-eye" style="margin-right: 8px;"></i>
+                            Preview Data
+                        </button>
+                    </div>
+                    
+                    <!-- Data Preview Table -->
+                    <div id="dataPreview" style="display: none; margin-top: 20px;">
+                        <h4 style="margin: 0 0 15px 0; color: #333;">Sample Companies Dataset Preview</h4>
+                        <div style="overflow-x: auto; border: 1px solid #ddd; border-radius: 6px;">
+                            <table style="width: 100%; border-collapse: collapse; background: white;">
+                                <thead style="background: #f8f9fa;">
+                                    <tr>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd; font-weight: 600;">Company</th>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd; font-weight: 600;">Symbol</th>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd; font-weight: 600;">Sector</th>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd; font-weight: 600;">Market Cap</th>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd; font-weight: 600;">Employees</th>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd; font-weight: 600;">Founded</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sampleDataBody">
+                                    <tr>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">Apple Inc.</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">AAPL</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">Technology</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">$2.8T</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">154,000</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">1976</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">Microsoft Corporation</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">MSFT</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">Technology</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">$2.5T</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">221,000</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">1975</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">Amazon.com Inc.</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">AMZN</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">Consumer Discretionary</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">$1.6T</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">1,608,000</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">1994</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">Google (Alphabet Inc.)</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">GOOGL</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">Technology</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">$1.8T</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">174,014</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">1998</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">Tesla Inc.</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">TSLA</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">Automotive</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">$800B</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">127,855</td>
+                                        <td style="padding: 12px; border-bottom: 1px solid #eee;">2003</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div style="margin-top: 15px; padding: 15px; background: #e8f5e8; border-radius: 6px; border-left: 4px solid #28a745;">
+                            <p style="margin: 0; color: #155724; font-weight: 500;">
+                                <i class="fas fa-info-circle" style="margin-right: 8px;"></i>
+                                This dataset contains 5 major technology and automotive companies with their key financial and operational metrics.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Data Operations Section -->
+                <div class="operations-section" style="margin: 30px 0;">
+                    <h3 style="margin: 0 0 20px 0; color: #333; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-tools"></i>
+                        Common Data Operations
+                    </h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                        <div class="operation-card" style="background: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px;">
+                            <h4 style="margin: 0 0 10px 0; color: #006699;">
+                                <i class="fas fa-broom" style="margin-right: 8px;"></i>
+                                Data Cleaning
+                            </h4>
+                            <p style="margin: 0 0 15px 0; color: #666; font-size: 14px;">Remove duplicates, fix inconsistencies, and standardize formats</p>
+                            <ul style="margin: 0; padding-left: 20px; color: #555; font-size: 13px;">
+                                <li>Remove leading/trailing whitespace</li>
+                                <li>Fix inconsistent capitalization</li>
+                                <li>Remove or replace special characters</li>
+                                <li>Standardize date formats</li>
+                            </ul>
+                        </div>
+                        <div class="operation-card" style="background: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px;">
+                            <h4 style="margin: 0 0 10px 0; color: #28a745;">
+                                <i class="fas fa-exchange-alt" style="margin-right: 8px;"></i>
+                                Data Transformation
+                            </h4>
+                            <p style="margin: 0 0 15px 0; color: #666; font-size: 14px;">Convert and reshape data to meet your requirements</p>
+                            <ul style="margin: 0; padding-left: 20px; color: #555; font-size: 13px;">
+                                <li>Split and merge columns</li>
+                                <li>Extract data using regex</li>
+                                <li>Create calculated fields</li>
+                                <li>Transpose rows and columns</li>
+                            </ul>
+                        </div>
+                        <div class="operation-card" style="background: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px;">
+                            <h4 style="margin: 0 0 10px 0; color: #ff9800;">
+                                <i class="fas fa-link" style="margin-right: 8px;"></i>
+                                Data Reconciliation
+                            </h4>
+                            <p style="margin: 0 0 15px 0; color: #666; font-size: 14px;">Match and link your data with external knowledge bases</p>
+                            <ul style="margin: 0; padding-left: 20px; color: #555; font-size: 13px;">
+                                <li>Connect to Wikidata</li>
+                                <li>Reconcile company names</li>
+                                <li>Add geographic coordinates</li>
+                                <li>Enrich with external data</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Bottom Section -->
+        <footer class="bottom-footer">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <svg class="diamond-logo small" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#00BFFF" d="M50,10 L80,50 L50,90 L20,50 Z" />
+                    </svg>
+                </div>
+                <div class="version-info">Version 3.8.3 [TRUNK]</div>
+            </div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Preferences</a>
+                <a href="#" class="footer-link">Help</a>
+                <a href="#" class="footer-link">About</a>
+            </div>
+        </footer>
+    </div>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #f5f5f5;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .openrefine-interface {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Header */
+        .top-header {
+            background: white;
+            border-bottom: 1px solid #ddd;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .diamond-logo {
+            width: 20px;
+            height: 20px;
+        }
+
+        .diamond-logo.small {
+            width: 16px;
+            height: 16px;
+        }
+
+        .app-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .tagline {
+            font-size: 13px;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 140px;
+            background: #f8f9fa;
+            border-right: 1px solid #ddd;
+            padding: 0;
+        }
+
+        .sidebar-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-item {
+            padding: 12px 16px;
+            font-size: 12px;
+            color: #333;
+            cursor: pointer;
+            border-bottom: 1px solid #e5e5e5;
+            transition: background-color 0.2s;
+            text-decoration: none;
+        }
+
+        .sidebar-item:hover {
+            background: #e9ecef;
+        }
+
+        .sidebar-item.active {
+            background: #007bff;
+            color: white;
+            font-weight: 500;
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .project-creation {
+            max-width: 800px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+            margin-bottom: 24px;
+        }
+
+        /* Data Source Section */
+        .data-source-section {
+            margin-top: 20px;
+        }
+
+        .source-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .source-options {
+            margin-bottom: 20px;
+        }
+
+        .source-option {
+            margin-bottom: 4px;
+            cursor: pointer;
+        }
+
+        .option-label {
+            font-size: 13px;
+            color: #007bff;
+            font-weight: 500;
+            text-decoration: none;
+            transition: opacity 0.15s ease;
+        }
+
+        .source-option:hover .option-label {
+            opacity: 0.7;
+        }
+
+        .source-option.active .option-label {
+            color: #000;
+            font-weight: 600;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            margin-top: 16px;
+        }
+
+        .upload-instruction {
+            font-size: 13px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .file-upload-area {
+            margin-bottom: 16px;
+        }
+
+        .upload-box {
+            border: 2px dashed #ccc;
+            border-radius: 4px;
+            padding: 20px;
+            background: #fafafa;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 400px;
+        }
+
+        .choose-files-btn {
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .choose-files-btn:hover {
+            background: #e8e8e8;
+        }
+
+        .no-file-text {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .drag-drop-text {
+            font-size: 11px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        .next-btn {
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .next-btn:hover {
+            background: #e8e8e8;
+        }
+
+        /* Bottom Footer */
+        .bottom-footer {
+            background: white;
+            border-top: 1px solid #ddd;
+            padding: 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .version-info {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .footer-link {
+            font-size: 12px;
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Enhanced Upload Styles */
+        .upload-box.drag-over {
+            border-color: #007bff;
+            background: #e3f2fd;
+        }
+
+        .file-list {
+            margin-top: 10px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 4px;
+            background: #f9f9f9;
+        }
+
+        .file-name {
+            flex: 1;
+            font-size: 12px;
+            color: #333;
+            margin-right: 8px;
+        }
+
+        .file-size {
+            font-size: 11px;
+            color: #666;
+            margin-right: 8px;
+        }
+
+        .remove-file-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        /* Web Upload Styles */
+        .web-upload-area {
+            margin-bottom: 16px;
+        }
+
+        .url-input-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .url-input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        .add-url-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .url-list {
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        .url-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 8px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            margin-bottom: 4px;
+            background: #f9f9f9;
+        }
+
+        .url-text {
+            flex: 1;
+            font-size: 11px;
+            color: #333;
+            word-break: break-all;
+        }
+
+        .remove-url-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        /* Clipboard Upload Styles */
+        .clipboard-area {
+            margin-bottom: 16px;
+        }
+
+        .clipboard-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: monospace;
+            resize: vertical;
+        }
+
+        .clipboard-options {
+            margin-top: 10px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .clipboard-options label {
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .clipboard-preview {
+            margin-top: 12px;
+            padding: 10px;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+        }
+
+        .clipboard-preview h4 {
+            margin: 0 0 8px 0;
+            font-size: 13px;
+            color: #495057;
+        }
+
+        .clipboard-preview pre {
+            font-size: 11px;
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        /* Database Upload Styles */
+        .database-form {
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 12px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        .test-connection-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        /* Project View Styles */
+        .project-view {
+            max-width: 800px;
+        }
+
+        .project-view h2 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 16px;
+        }
+
+        .project-info {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .project-info p {
+            margin: 0 0 8px 0;
+            font-size: 13px;
+            color: #495057;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: #007bff;
+            cursor: pointer;
+            font-size: 13px;
+            text-decoration: none;
+            padding: 8px 0;
+        }
+
+        .btn-link:hover {
+            text-decoration: underline;
+        }
+
+        .project-preview {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .project-preview h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .preview-container {
+            background: white;
+            padding: 16px;
+            border-radius: 4px;
+            border: 1px solid #e9ecef;
+        }
+
+        .preview-placeholder {
+            color: #6c757d;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        /* File List Display */
+        .file-list {
+            margin-top: 15px;
+            padding: 12px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 3px;
+            font-size: 13px;
+        }
+
+        .file-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .file-name {
+            flex: 1;
+            font-weight: 500;
+            color: #333;
+            margin-right: 10px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .file-size {
+            color: #666;
+            font-size: 12px;
+            margin-right: 10px;
+            min-width: 50px;
+        }
+
+        .remove-file-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+
+        .remove-file-btn:hover {
+            background: #c82333;
+        }
+
+        /* Web Upload Styles */
+        .web-upload-area {
+            margin: 20px 0;
+        }
+
+        .url-input-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .url-input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .add-url-btn {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+
+        .add-url-btn:hover {
+            background: #0056b3;
+        }
+
+        .url-list {
+            margin-top: 15px;
+        }
+
+        .url-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .url-text {
+            flex: 1;
+            color: #333;
+            margin-right: 10px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .remove-url-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+
+        .remove-url-btn:hover {
+            background: #c82333;
+        }
+
+        /* Clipboard Upload Styles */
+        .clipboard-area {
+            margin: 20px 0;
+        }
+
+        .clipboard-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            resize: vertical;
+            min-height: 200px;
+        }
+
+        .clipboard-options {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .clipboard-options label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .clipboard-preview {
+            margin-top: 15px;
+            padding: 12px;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+        }
+
+        .clipboard-preview h4 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .clipboard-preview pre {
+            margin: 0;
+            font-size: 12px;
+            color: #666;
+            overflow: auto;
+        }
+
+        /* Database Form Styles */
+        .database-form {
+            margin: 20px 0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .test-connection-btn {
+            padding: 8px 16px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+        }
+
+        .test-connection-btn:hover {
+            background: #218838;
+        }
+
+        /* Project View Styles */
+        .project-view {
+            padding: 20px;
+        }
+
+        .project-view h2 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 24px;
+        }
+
+        .project-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .project-info p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: #007bff;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: underline;
+            padding: 5px 0;
+        }
+
+        .btn-link:hover {
+            color: #0056b3;
+        }
+
+        .project-preview {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .project-preview h3 {
+            margin: 0 0 15px 0;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .preview-container {
+            min-height: 200px;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-placeholder {
+            color: #666;
+            font-style: italic;
+            text-align: center;
+            margin: 0;
+        }
+
+        /* Loading States */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                order: 2;
+            }
+            
+            .sidebar-section {
+                flex-direction: row;
+                overflow-x: auto;
+            }
+            
+            .sidebar-item {
+                white-space: nowrap;
+                min-width: 120px;
+            }
+            
+            .content-area {
+                order: 1;
+            }
+            
+            .upload-box {
+                width: 100%;
+            }
+            
+            .url-input-container {
+                flex-direction: column;
+            }
+            
+            .project-actions {
+                flex-direction: column;
+            }
+            
+            .project-actions .btn-primary,
+            .project-actions .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .clipboard-options {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .form-group {
+                margin-bottom: 12px;
+            }
+        }
+    </style>
+
+    <script>
+        // Enhanced functionality for sample data demonstration
+        function loadSampleData() {
+            showNotification('Loading sample companies data...', 'info');
+            
+            try {
+                dataLoader.loadSampleData();
+                const project = dataLoader.createProject();
+                
+                // Update the data preview table with enhanced data
+                const tableHTML = dataLoader.generateTableHTML();
+                const previewContainer = document.getElementById('dataPreview');
+                const tableContainer = previewContainer.querySelector('div[style*="overflow-x"]');
+                
+                if (tableContainer) {
+                    tableContainer.outerHTML = tableHTML;
+                }
+                
+                showNotification(`Sample data loaded successfully! ${project.rows} records imported.`, 'success');
+                previewContainer.style.display = 'block';
+                
+                // Scroll to preview
+                previewContainer.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                
+                // Enable data operations
+                enableDataOperations();
+                addExportButtons();
+                
+            } catch (error) {
+                showNotification('Error loading sample data. Using fallback data.', 'error');
+                console.error('Error:', error);
+            }
+        }
+
+        function addExportButtons() {
+            const previewContainer = document.getElementById('dataPreview');
+            const existingActions = previewContainer.querySelector('.export-actions');
+            
+            if (!existingActions) {
+                const actionsHTML = `
+                    <div class="export-actions" style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 6px; border-top: 1px solid #ddd;">
+                        <h5 style="margin: 0 0 10px 0; color: #333;">Export Options</h5>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button onclick="exportSampleData('json')" class="btn btn-primary" style="background: #006699; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 13px;">
+                                <i class="fas fa-download" style="margin-right: 6px;"></i>Export JSON
+                            </button>
+                            <button onclick="exportSampleData('csv')" class="btn btn-secondary" style="background: #28a745; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 13px;">
+                                <i class="fas fa-file-csv" style="margin-right: 6px;"></i>Export CSV
+                            </button>
+                            <button onclick="showOperationsDemo()" class="btn btn-info" style="background: #17a2b8; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 13px;">
+                                <i class="fas fa-magic" style="margin-right: 6px;"></i>Demo Operations
+                            </button>
+                        </div>
+                    </div>
+                `;
+                previewContainer.insertAdjacentHTML('beforeend', actionsHTML);
+            }
+        }
+
+        function exportSampleData(format) {
+            try {
+                dataLoader.exportData(format);
+            } catch (error) {
+                showNotification('Export failed. Please load sample data first.', 'error');
+            }
+        }
+
+        function showOperationsDemo() {
+            const operations = dataLoader.getDemoOperations();
+            const operationsHTML = operations.map(op => `
+                <div style="margin: 10px 0; padding: 15px; background: white; border: 1px solid #ddd; border-radius: 6px; border-left: 4px solid #006699;">
+                    <h6 style="margin: 0 0 8px 0; color: #006699; font-weight: 600;">${op.name}</h6>
+                    <p style="margin: 0 0 10px 0; color: #666; font-size: 14px;">${op.description}</p>
+                    <button onclick="runDemoOperation('${op.name}')" class="btn btn-sm btn-outline-primary" style="padding: 6px 12px; border: 1px solid #006699; color: #006699; background: transparent; border-radius: 4px; cursor: pointer; font-size: 12px;">
+                        <i class="fas fa-play" style="margin-right: 4px;"></i>Run Operation
+                    </button>
+                </div>
+            `).join('');
+
+            showNotification(`
+                <div style="max-width: 400px;">
+                    <h5 style="margin: 0 0 15px 0; color: white;">Available Operations</h5>
+                    ${operationsHTML}
+                </div>
+            `, 'info');
+        }
+
+        function runDemoOperation(operationName) {
+            const operations = dataLoader.getDemoOperations();
+            const operation = operations.find(op => op.name === operationName);
+            if (operation) {
+                operation.action();
+            }
+        }
+
+        function showDataPreview() {
+            const preview = document.getElementById('dataPreview');
+            if (preview.style.display === 'none' || preview.style.display === '') {
+                preview.style.display = 'block';
+                showNotification('Data preview displayed', 'info');
+            } else {
+                preview.style.display = 'none';
+                showNotification('Data preview hidden', 'info');
+            }
+        }
+
+        function enableDataOperations() {
+            // Add interactive elements to operation cards
+            const operationCards = document.querySelectorAll('.operation-card');
+            operationCards.forEach(card => {
+                card.style.cursor = 'pointer';
+                card.style.transition = 'all 0.3s ease';
+                
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 10px 25px rgba(0,0,0,0.1)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                });
+                
+                card.addEventListener('click', function() {
+                    const operation = this.querySelector('h4').textContent.trim();
+                    showNotification(`${operation} operation selected. This would open the operation dialog in a real OpenRefine instance.`, 'info');
+                });
+            });
+        }
+
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                border-radius: 6px;
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                transition: all 0.3s ease;
+                transform: translateX(100%);
+            `;
+            
+            // Set background color based on type
+            switch(type) {
+                case 'success':
+                    notification.style.background = '#28a745';
+                    break;
+                case 'error':
+                    notification.style.background = '#dc3545';
+                    break;
+                case 'warning':
+                    notification.style.background = '#ffc107';
+                    notification.style.color = '#333';
+                    break;
+                default:
+                    notification.style.background = '#17a2b8';
+            }
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Auto remove after 4 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 4000);
+        }
+
+        // Enhanced table interactions
+        function addTableInteractions() {
+            const table = document.querySelector('#sampleDataBody');
+            if (table) {
+                const rows = table.querySelectorAll('tr');
+                rows.forEach((row, index) => {
+                    row.style.cursor = 'pointer';
+                    row.addEventListener('click', function() {
+                        // Remove previous selection
+                        rows.forEach(r => r.style.background = '');
+                        // Highlight selected row
+                        this.style.background = '#e3f2fd';
+                        showNotification(`Row ${index + 1} selected. In OpenRefine, you could now apply transformations to this record.`, 'info');
+                    });
+                    
+                    row.addEventListener('mouseenter', function() {
+                        if (this.style.background !== 'rgb(227, 242, 253)') {
+                            this.style.background = '#f8f9fa';
+                        }
+                    });
+                    
+                    row.addEventListener('mouseleave', function() {
+                        if (this.style.background !== 'rgb(227, 242, 253)') {
+                            this.style.background = '';
+                        }
+                    });
+                });
+            }
+        }
+
+        // Initialize enhanced functionality when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            addTableInteractions();
+            
+            // Add sample data to existing functionality
+            const existingCreateProject = window.createProject;
+            window.createProject = function() {
+                if (existingCreateProject) {
+                    existingCreateProject();
+                } else {
+                    showNotification('Project creation initiated. In a real OpenRefine instance, this would create a new project.', 'success');
+                }
+            };
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub - OpenRefine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js"></script>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="left-menu">
+            <a href="index.html" class="logo-section">
+                <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#006699" d="M50,10 L80,50 L50,90 L20,50 Z" />
+                </svg>
+                <span class="logo-text">OpenRefine</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="main-menu">
+                <a href="download.html" class="nav-link">Download</a>
+                <a href="documentation.html" class="nav-link">Documentation</a>
+                <a href="community.html" class="nav-link">Community</a>
+                <a href="blog.html" class="nav-link">Blog</a>
+            </div>
+        </div>
+        <div class="nav-items">
+            <a href="donate.html" class="nav-link">Donate</a>
+            <a href="forum.html" class="nav-link">Forum</a>
+            <a href="github.html" class="nav-link github-link active">
+                GitHub
+                <i class="fas fa-external-link-alt" style="font-size: 0.8em;"></i>
+            </a>
+            <a href="profile.html" class="nav-link profile-btn">
+                <i class="fas fa-user-circle"></i>
+                <span class="profile-text">Profile</span>
+            </a>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-sun"></i>
+            </button>
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input" placeholder="Search">
+                    <span class="keyboard-shortcut">⌘K</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>OpenRefine on GitHub</h1>
+        
+        <div class="github-section">
+            <div class="repo-info">
+                <div class="repo-header">
+                    <i class="fab fa-github"></i>
+                    <h2>OpenRefine/OpenRefine</h2>
+                    <div class="repo-stats">
+                        <span><i class="fas fa-star"></i> 8.9k</span>
+                        <span><i class="fas fa-code-branch"></i> 1.2k</span>
+                        <span><i class="fas fa-eye"></i> 400</span>
+                    </div>
+                </div>
+                <p>A free, open-source power tool for working with messy data.</p>
+                <div class="action-buttons">
+                    <a href="https://github.com/OpenRefine/OpenRefine" class="button primary">
+                        <i class="fas fa-code"></i> View Source
+                    </a>
+                    <a href="https://github.com/OpenRefine/OpenRefine/issues" class="button">
+                        <i class="fas fa-exclamation-circle"></i> Issues
+                    </a>
+                    <a href="https://github.com/OpenRefine/OpenRefine/pulls" class="button">
+                        <i class="fas fa-code-pull-request"></i> Pull Requests
+                    </a>
+                </div>
+            </div>
+
+            <div class="contribute-section">
+                <h2>How to Contribute</h2>
+                <div class="contribution-steps">
+                    <div class="step">
+                        <h3>1. Set Up Development Environment</h3>
+                        <p>Clone the repository and follow our setup guide to get started.</p>
+                    </div>
+                    <div class="step">
+                        <h3>2. Pick an Issue</h3>
+                        <p>Find an issue that interests you or create a new one.</p>
+                    </div>
+                    <div class="step">
+                        <h3>3. Submit Changes</h3>
+                        <p>Create a pull request with your improvements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

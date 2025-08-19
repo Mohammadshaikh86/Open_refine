@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Give to OpenRefine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="auth.js"></script>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="left-menu">
+            <a href="index.html" class="logo-section">
+                <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#006699" d="M50,10 L80,50 L50,90 L20,50 Z" />
+                </svg>
+                <span class="logo-text">OpenRefine</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="main-menu">
+                <a href="download.html" class="nav-link">Download</a>
+                <a href="documentation.html" class="nav-link">Documentation</a>
+                <a href="community.html" class="nav-link">Community</a>
+                <a href="blog.html" class="nav-link">Blog</a>
+            </div>
+        </div>
+        <div class="nav-items">
+            <a href="donate.html" class="nav-link active">Donate</a>
+            <a href="forum.html" class="nav-link">Forum</a>
+            <a href="github.html" class="nav-link github-link">
+                GitHub
+                <i class="fas fa-external-link-alt" style="font-size: 0.8em;"></i>
+            </a>
+            <a href="profile.html" class="nav-link profile-btn">
+                <i class="fas fa-user-circle"></i>
+                <span class="profile-text">Profile</span>
+            </a>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-sun"></i>
+            </button>
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input" placeholder="Search">
+                    <span class="keyboard-shortcut">⌘K</span>
+                </div>
+            </div>
+        </div>
+    </nav>    <main class="donation-page">
+        <div class="container">
+            <div class="header-section">
+                <h1>Give to OpenRefine</h1>
+                <div class="intro-text">Your donations help further maintain and develop OpenRefine. Thank you for your support!</div>
+            </div>
+
+            <div class="donation-content">
+                <div class="donation-info">
+                    <p>OpenRefine is a fiscally sponsored project of <a href="https://codeforscience.org/" class="text-link">Code for Science & Society Inc.</a> Donations are tax deductible to the extent allowed by law in the US. Tax ID 81-3791683.</p>
+                    <p>You can also support OpenRefine via <a href="https://github.com/sponsors/OpenRefine" class="text-link">GitHub Sponsors</a>.</p>
+                </div>
+
+                <div class="donation-form">
+                    <div class="donorbox-header">
+                        <h2>Choose amount</h2>
+                        <div class="donation-progress">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <i class="fas fa-lock"></i>
+                        </div>
+                    </div>
+
+                    <div class="frequency-options">
+                        <button class="frequency-btn active">One-time</button>
+                        <button class="frequency-btn">Monthly</button>
+                        <button class="frequency-btn">Quarterly</button>
+                    </div>
+
+                    <div class="amount-grid">
+                        <button class="amount-btn">
+                            <span class="currency">USD</span>
+                            <span class="amount">10</span>
+                        </button>
+                        <button class="amount-btn">
+                            <span class="currency">USD</span>
+                            <span class="amount">50</span>
+                        </button>
+                        <button class="amount-btn">
+                            <span class="currency">USD</span>
+                            <span class="amount">100</span>
+                        </button>
+                        <div class="custom-amount">
+                            <span class="currency-label">USD</span>
+                            <input type="text" placeholder="Custom Amount" class="custom-amount-input">
+                        </div>
+                    </div>
+
+                    <button class="next-btn">
+                        Next
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                    <div class="powered-by">
+                        <a href="https://donorbox.org" target="_blank">Powered by Donorbox</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Get OpenRefine</h3>
+                <ul>
+                    <li><a href="download.html">Download</a></li>
+                    <li><a href="https://openrefine.org/whats_new">What's new</a></li>
+                    <li><a href="https://openrefine.org/extensions">Extensions</a></li>
+                    <li><a href="https://openrefine.org/distributions">Other distributions</a></li>
+                    <li><a href="https://openrefine.org/ecosystem">Ecosystem</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Documentation</h3>
+                <ul>
+                    <li><a href="https://openrefine.org/docs/manual/installing">Installation Guide</a></li>
+                    <li><a href="https://openrefine.org/docs/manual/running">User Manual</a></li>
+                    <li><a href="https://openrefine.org/external_resources">Training and Courses</a></li>
+                    <li><a href="https://openrefine.org/docs/technical-reference/development-roadmap">Roadmap</a></li>
+                    <li><a href="https://openrefine.org/docs/technical-reference/contributing">Contributing</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>About OpenRefine</h3>
+                <ul>
+                    <li><a href="https://openrefine.org/mission_vision">Mission and Vision</a></li>
+                    <li><a href="https://openrefine.org/openrefine_history">Project history</a></li>
+                    <li><a href="https://openrefine.org/community">Project Roles and Governance</a></li>
+                    <li><a href="https://openrefine.org/usage">Who uses OpenRefine</a></li>
+                    <li><a href="https://openrefine.org/funding">Grants & funding</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Social</h3>
+                <ul>
+                    <li><a href="https://github.com/OpenRefine" class="external-link">GitHub</a></li>
+                    <li><a href="https://forum.openrefine.org/" class="external-link">Forum</a></li>
+                    <li><a href="https://gitter.im/OpenRefine/OpenRefine" class="external-link">Gitter chat</a></li>
+                    <li><a href="https://twitter.com/openrefine" class="external-link">Twitter</a></li>
+                    <li><a href="https://fosstodon.org/@OpenRefine" class="external-link">Mastodon</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
